@@ -1,0 +1,61 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Bricolage Grotesque Variable', sans-serif;
+  --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+  --font-telugu: 'Anek Telugu Variable', sans-serif;
+
+  /* Plum and blue come from the CTA logo; yellow is tangedu, the state flower. */
+  --color-plum: #561a4a;
+  --color-night: #240921;
+  --color-blue: #1a7fc4;
+  --color-sky: #7cc9f2;
+  --color-tangedu: #ffc53d;
+  --color-rani: #e2367a;
+  --color-jammi: #1f8a66;
+  --color-mist: #f5f2f8;
+  --color-lilac: #e9e1f0;
+  --color-text: #2a1327;
+  --color-soft: #6b5868;
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-spin-slow: spin 60s linear infinite;
+  --animate-sway: sway 7s ease-in-out infinite;
+
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  @keyframes sway { 50% { transform: translateY(-12px) rotate(1.5deg); } }
+}
+
+/* Height-aware variants: landscape phones and short laptop screens */
+@custom-variant short (@media (max-height: 540px));
+@custom-variant tall (@media (min-height: 700px));
+
+@layer base {
+  /* Scale the whole layout up on very large monitors */
+  @media (min-width: 2200px) { html { font-size: 20px; } }
+  body { @apply bg-mist text-text font-sans antialiased; }
+  h1, h2, h3, h4 { @apply font-display; text-wrap: balance; }
+  ::selection { @apply bg-tangedu text-night; }
+  :focus-visible { outline: 3px solid var(--color-blue); outline-offset: 3px; }
+}
+
+@utility wrap {
+  width: min(100% - 2.5rem, 80rem);
+  margin-inline: auto;
+}
+
+/* Five flower tiers: the site's signature stripe */
+@utility tiers {
+  height: 10px;
+  background: linear-gradient(90deg, var(--color-rani) 0 20%, var(--color-tangedu) 20% 40%, var(--color-jammi) 40% 60%, var(--color-blue) 60% 80%, var(--color-plum) 80%);
+}
+
+@utility field {
+  @apply w-full rounded-xl border-2 border-lilac bg-white px-4 py-3 text-text transition-colors placeholder:text-soft/60 focus:border-blue focus:outline-none;
+}
+
+.marquee:hover > * { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; }
+}
