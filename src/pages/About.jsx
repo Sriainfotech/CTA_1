@@ -52,7 +52,7 @@ export function Goals() {
           {goals.map((g, i) => (
             <li key={g} className="sticky mb-8 top-[calc(5rem+var(--i)*min(0.9rem,1.1svh))] md:top-[calc(7rem+var(--i)*min(0.9rem,1.1svh))] short:top-[calc(4rem+var(--i)*0.3rem)]" style={{ '--i': i }}>
               <div className={`flex min-h-44 flex-col items-start justify-center gap-3 rounded-[2rem] p-6 shadow-[0_-8px_30px_-12px_rgb(36_9_33/.4)] min-[30rem]:flex-row min-[30rem]:items-center min-[30rem]:gap-5 sm:gap-8 sm:p-10 short:min-h-32 short:p-5 ${tone[i % 5]}`}>
-                <span className="font-display text-5xl font-extrabold opacity-45 sm:text-7xl short:text-4xl">{String(i + 1).padStart(2, '0')}</span>
+                <span className="font-display text-5xl font-extrabold opacity-75 sm:text-7xl short:text-4xl">{String(i + 1).padStart(2, '0')}</span>
                 <p className="text-base font-medium leading-7 sm:text-2xl sm:leading-9 short:text-base short:leading-6">{g}</p>
               </div>
             </li>

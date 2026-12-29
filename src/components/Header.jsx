@@ -53,7 +53,7 @@ export default function Header({ onSubscribe }) {
       <div className={`border-b border-plum/10 bg-white transition-shadow ${scrolled ? 'shadow-xl shadow-night/15' : ''}`}>
         <div className="mx-auto flex h-16 w-[calc(100%-1.5rem)] max-w-[86rem] items-center justify-between gap-2 md:h-[68px] xl:w-[calc(100%-2.5rem)] short:h-14">
           <Link to="/" aria-label="Columbus Telangana Association, home" className="min-w-0">
-            <img src="/img/Round-CTA-Logo5.png" alt="Columbus Telangana Association" className="h-11 w-auto max-w-full object-contain object-left lg:h-9 xl:h-11 2xl:h-12 short:h-9" />
+            <img src="/img/Round-CTA-Logo5.png" alt="Columbus Telangana Association" className="h-14 w-auto max-w-full object-contain object-left md:h-[64px] lg:h-12 xl:h-14 min-[90rem]:h-[64px] short:h-12" />
           </Link>
 
           <nav aria-label="Main" className="hidden shrink-0 items-center lg:flex">
@@ -114,7 +114,7 @@ export default function Header({ onSubscribe }) {
             initial={{ clipPath: 'circle(0% at 92% 5%)' }} animate={{ clipPath: 'circle(160% at 92% 5%)' }} exit={{ clipPath: 'circle(0% at 92% 5%)' }} transition={{ duration: 0.7, ease }}>
             <div className="sticky top-0 z-10 shrink-0 bg-night">
               <div className="wrap flex items-center justify-between py-3 short:py-2">
-                <img src="/img/cta.png" alt="CTA" className="size-12 rounded-full bg-white short:size-10" />
+                <img src="/img/cta.png" alt="CTA" className="size-14 rounded-full bg-white short:size-10" />
                 <button autoFocus onClick={() => setMobile(false)} aria-label="Close menu" className="grid size-11 place-items-center rounded-full bg-white text-plum short:size-10"><X size={20} /></button>
               </div>
               <div className="tiers !h-1" />

@@ -1,12 +1,12 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react'
 import { contact } from '../data/site.js'
 import PageHero from '../components/PageHero.jsx'
 import { Bud, Button, Reveal } from '../components/ui.jsx'
+import { FormStatus, Honeypot, useSubmit } from '../components/form.jsx'
 
 export function Contact() {
-  const [done, setDone] = useState(false)
+  const [status, send] = useSubmit('Website contact message')
   return (
     <>
       <PageHero title="Let’s talk" crumb="Contact" lede={contact.why} />
@@ -18,22 +18,23 @@ export function Contact() {
                 <Reveal x={-30} y={0} delay={i * 0.1}>
                   <div className={`group flex items-center gap-5 rounded-3xl p-7 text-white ${bg}`}>
                     <Icon size={32} strokeWidth={1.5} className="shrink-0 transition group-hover:scale-125" />
-                    <div className="min-w-0 break-words"><p className="text-sm text-white/70">{k}</p>{href ? <a href={href} className="text-lg font-semibold hover:underline">{v}</a> : <p className="text-lg font-semibold">{v}</p>}</div>
+                    <div className="min-w-0 break-words"><p className="text-sm">{k}</p>{href ? <a href={href} className="text-lg font-semibold hover:underline">{v}</a> : <p className="text-lg font-semibold">{v}</p>}</div>
                   </div>
                 </Reveal>
               </li>
             ))}
           </ul>
           <Reveal>
-            <form onSubmit={(e) => { e.preventDefault(); setDone(true) }} className="space-y-4 rounded-[2rem] bg-white p-6 shadow-xl shadow-night/10 sm:p-10">
+            <form onSubmit={(e) => { e.preventDefault(); send(e.currentTarget) }} className="space-y-4 rounded-[2rem] bg-white p-6 shadow-xl shadow-night/10 sm:p-10">
               <h2 className="text-3xl font-bold text-plum">Contact us</h2>
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="block text-sm font-semibold">Name<input name="name" required autoComplete="name" className="field mt-1.5" /></label>
                 <label className="block text-sm font-semibold">Email<input name="email" type="email" required autoComplete="email" className="field mt-1.5" /></label>
               </div>
               <label className="block text-sm font-semibold">Comment<textarea name="comments" rows="6" required className="field mt-1.5" /></label>
-              <Button type="submit">Send message</Button>
-              {done && <p role="status" className="rounded-xl bg-mist p-4 text-sm">Online messaging isn’t connected yet, so this was not sent. Please email {contact.email}.</p>}
+              <Honeypot />
+              <Button type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Send message'}</Button>
+              <FormStatus status={status} />
             </form>
           </Reveal>
         </div>
@@ -70,24 +71,21 @@ export function Donate() {
 }
 
 export function Login() {
-  const [done, setDone] = useState(false)
   return (
     <section className="relative grid min-h-dvh place-items-center overflow-hidden bg-night px-5 pb-16 pt-32">
       <Bud className="absolute -left-40 -top-20 size-[34rem] animate-spin-slow text-plum" />
       <Bud className="absolute -bottom-48 -right-40 size-[38rem] animate-spin-slow text-plum" />
       <Reveal className="relative w-full max-w-md">
-        <div className="overflow-hidden rounded-[2rem] bg-white">
+        <div className="overflow-hidden rounded-[2rem] bg-white text-center">
           <div className="tiers" />
           <div className="p-8 sm:p-10">
             <img src="/img/Round-CTA-Logo4.png" alt="Columbus Telangana Association" className="mx-auto w-56" />
-            <h1 className="mt-6 text-center text-3xl font-bold text-plum">Member login</h1>
-            <form className="mt-6 space-y-4" onSubmit={(e) => { e.preventDefault(); setDone(true) }}>
-              <label className="block text-sm font-semibold">Email<input type="email" required autoComplete="username" className="field mt-1.5" /></label>
-              <label className="block text-sm font-semibold">Password<input type="password" required autoComplete="current-password" className="field mt-1.5" /></label>
-              <Button type="submit" className="w-full">Login now</Button>
-              {done && <p role="status" className="rounded-xl bg-mist p-4 text-sm">Member login isn’t connected yet.</p>}
-            </form>
-            <p className="mt-6 flex justify-between text-sm font-semibold"><Link to="/become-a-member" className="text-rani hover:underline">New user signup</Link><Link to="/contact" className="text-soft hover:underline">Forgot password?</Link></p>
+            <h1 className="mt-6 text-3xl font-bold text-plum">Member login</h1>
+            <p className="mt-4 text-soft">Online member login is not available yet. For help with your membership, please contact us.</p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <Button to="/contact">Contact us</Button>
+              <Button to="/become-a-member" tone="outline">Become a member</Button>
+            </div>
           </div>
         </div>
       </Reveal>

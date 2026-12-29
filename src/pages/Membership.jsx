@@ -5,6 +5,7 @@ import { Check, GraduationCap, House, ShoppingBasket, Smile, Ticket, Utensils } 
 import { membershipIntro, membershipOutro, perks, plans } from '../data/site.js'
 import PageHero from '../components/PageHero.jsx'
 import { Button, Heading, Reveal } from '../components/ui.jsx'
+import { FormStatus, Honeypot, useSubmit } from '../components/form.jsx'
 
 const icons = [Ticket, Smile, GraduationCap, House, Utensils, ShoppingBasket]
 const bento = ['lg:col-span-4 bg-plum text-white', 'lg:col-span-2 bg-white', 'lg:col-span-2 bg-tangedu', 'lg:col-span-4 bg-white', 'lg:col-span-3 bg-lilac', 'lg:col-span-3 bg-blue text-white']
@@ -56,7 +57,8 @@ export function Join() {
   const [params] = useSearchParams()
   const [step, setStep] = useState(0)
   const [plan, setPlan] = useState(params.get('plan') || plans[0].name)
-  const [done, setDone] = useState(false)
+  const [status, send] = useSubmit('Membership application')
+  const done = status === 'sent' || status === 'email'
   const top = useRef(null)
   const chosen = plans.find((p) => p.name === plan) || plans[0]
 
@@ -64,7 +66,12 @@ export function Join() {
   const submit = (e) => {
     e.preventDefault()
     if (step < 2) setStep(step + 1)
-    else setDone(true)
+    else {
+      const form = e.currentTarget
+      form.querySelectorAll('fieldset').forEach((f) => { f.disabled = false })
+      send(form)
+      form.querySelectorAll('fieldset').forEach((f, n) => { f.disabled = n !== 2 })
+    }
     top.current.scrollIntoView({ behavior: 'smooth' })
   }
   const panel = (n) => ({ disabled: step !== n, className: step === n ? '' : 'hidden' })
@@ -75,15 +82,16 @@ export function Join() {
       <section ref={top} className="scroll-mt-20 py-16 sm:py-24">
         <div className="wrap !max-w-4xl">
           {done ? (
-            <motion.div role="status" initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="rounded-[2rem] bg-white p-10 text-center shadow-xl">
-              <h2 className="text-3xl font-bold text-plum">Thank you!</h2>
-              <p className="mt-3 text-soft">Online membership isn’t connected yet, so this form was not sent and no payment was taken.</p>
+            <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="rounded-[2rem] bg-white p-10 text-center shadow-xl">
+              <h2 className="text-3xl font-bold text-plum">{status === 'email' ? 'One more step' : 'Thank you!'}</h2>
+              <div className="mt-4"><FormStatus status={status} /></div>
+              <p className="mt-3 text-soft">No payment is taken on this website.</p>
             </motion.div>
           ) : (
             <>
               <ol className="mb-10 grid grid-cols-3 gap-2 sm:gap-4">
                 {steps.map((s, i) => (
-                  <li key={s} aria-current={i === step ? 'step' : undefined} className={`text-sm font-semibold ${i <= step ? 'text-plum' : 'text-soft/60'}`}>
+                  <li key={s} aria-current={i === step ? 'step' : undefined} className={`text-sm font-semibold ${i <= step ? 'text-plum' : 'text-soft'}`}>
                     <span className="mb-2 block h-2 overflow-hidden rounded-full bg-lilac"><motion.span className="block h-full bg-rani" initial={false} animate={{ width: i <= step ? '100%' : '0%' }} /></span>
                     {i + 1}. {s}
                   </li>
@@ -136,9 +144,11 @@ export function Join() {
                   <label className="mt-5 flex items-center gap-2 text-sm"><input type="checkbox" name="subscribe" defaultChecked className="size-4 accent-rani" />Subscribe for latest updates and events.</label>
                 </fieldset>
 
+                <Honeypot />
+                {status === 'error' && <div className="mt-5"><FormStatus status={status} /></div>}
                 <div className="mt-8 flex justify-between gap-3">
                   {step > 0 ? <Button type="button" tone="outline" icon={null} onClick={() => setStep(step - 1)}>Back</Button> : <span />}
-                  <Button type="submit">{step < 2 ? 'Continue' : 'Submit'}</Button>
+                  <Button type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : step < 2 ? 'Continue' : 'Submit'}</Button>
                 </div>
               </form>
             </>

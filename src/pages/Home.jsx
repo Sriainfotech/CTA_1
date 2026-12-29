@@ -106,17 +106,17 @@ function About() {
           <img src="/img/cta.png" alt="CTA seal" className="absolute bottom-2 right-2 w-1/4 animate-sway rounded-full bg-white p-1 shadow-xl" />
         </Reveal>
       </div>
-      <dl className="wrap mt-20 grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="wrap mt-20 grid grid-cols-2 gap-4 lg:grid-cols-4">
         {stats.map(([n, label], i) => (
           <Reveal key={label} delay={i * 0.08}>
             <div className={`rounded-3xl p-6 sm:p-8 ${['bg-plum text-white', 'bg-tangedu text-night', 'bg-blue text-white', 'bg-jammi text-white'][i]} ${i % 2 ? 'rounded-tl-[4rem]' : 'rounded-br-[4rem]'}`}>
-              <dt className="sr-only">{label}</dt>
-              <dd className="font-display text-5xl font-extrabold sm:text-7xl"><Counter to={n} /></dd>
-              <p className="mt-1 font-semibold opacity-85" aria-hidden="true">{label}</p>
+              <p className="sr-only">{n} {label}</p>
+              <p className="font-display text-5xl font-extrabold sm:text-7xl" aria-hidden="true"><Counter to={n} /></p>
+              <p className="mt-1 font-semibold" aria-hidden="true">{label}</p>
             </div>
           </Reveal>
         ))}
-      </dl>
+      </div>
     </section>
   )
 }
@@ -154,7 +154,7 @@ function GoalsRail() {
             {goals.map((g, i) => (
               <li key={g} tabIndex={0} onFocus={reveal}
                 className={`flex h-[min(20rem,52svh)] w-[min(19rem,75vw)] shrink-0 flex-col justify-between gap-2 rounded-[2rem] rounded-tr-[5rem] p-6 sm:p-7 short:h-[min(15rem,62svh)] short:w-80 short:p-5 ${tone[i % tone.length]}`}>
-                <span className="font-display text-5xl font-extrabold opacity-40 sm:text-6xl short:text-3xl">{String(i + 1).padStart(2, '0')}</span>
+                <span className="font-display text-5xl font-extrabold opacity-75 sm:text-6xl short:text-3xl">{String(i + 1).padStart(2, '0')}</span>
                 <p className="text-base font-medium leading-7 max-[22rem]:text-sm max-[22rem]:leading-6 sm:text-lg short:text-sm short:leading-6">{g}</p>
               </li>
             ))}
