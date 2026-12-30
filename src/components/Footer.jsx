@@ -59,7 +59,7 @@ export default function Footer({ onSubscribe }) {
       </div>
 
       <div className="wrap flex flex-col items-center justify-between gap-4 border-t border-white/10 py-6 text-center text-xs sm:flex-row sm:text-left">
-        <p>Columbus Telangana Association Copyrights © 2019 All Rights Reserved. Developed by <a href="http://www.oxonsys.com/" target="_blank" rel="noreferrer" className="text-tangedu underline underline-offset-2 hover:no-underline">Oxon Systems LLC.</a></p>
+        <p>Columbus Telangana Association Copyrights © 2026 All Rights Reserved. Developed by <a href="https://www.sriainfotech.com/" target="_blank" rel="noreferrer" className="text-tangedu underline underline-offset-2 hover:no-underline">SriaInfotech PVT.LTD</a></p>
         <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 hover:bg-tangedu hover:text-night">
           Back to top <ArrowUp size={14} />
         </button>
